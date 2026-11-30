@@ -296,3 +296,13 @@
     color: white;
     border-color: var(--color-primary-dark);
 }
+
+.answer-result {
+    color: var(--color-primary);
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin-top: 20px;
+}

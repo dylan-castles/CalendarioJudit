@@ -838,3 +838,13 @@
     color: var(--color-red);
     font-weight: bold;
 }
+
+.question-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 32px);
+    max-width: 450px;
+    text-align: center;
+}

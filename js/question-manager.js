@@ -44,6 +44,10 @@ function showQuestion(dayNumber) {
         return;
     }
 
+    document.querySelector(".question-title").hidden = false;
+    questionText.hidden = false;
+    document.getElementById("answer-form").hidden = false;
+
     questionText.textContent = question.question;
 
     answerInput.value = "";
@@ -81,15 +85,20 @@ function initializeQuestionForm() {
         if (checkAnswer(selectedDayNumber, answerInput.value)) {
             completarDia(selectedDayNumber);
 
-            answerResult.hidden = false;
-            answerResult.textContent = "¡Correcto, cariño! ❤️ Has desbloqueado tu regalo.";
+            document.querySelector(".question-title").hidden = true;
+            document.getElementById("question-text").hidden = true;
+            answerForm.hidden = true;
 
-            updateDayStatusUI(selectedDayNumber);
+            answerResult.hidden = false;
+            answerResult.textContent =
+                "🔓 ¡REGALO DESBLOQUEADO! ❤️\nYa puedes abrir tu regalo.";
+
             markCurrentCalendarDay();
 
         } else {
             answerResult.hidden = false;
-            answerResult.textContent = "¡Uy! Esa no es la respuesta correcta. ¡Inténtalo otra vez! ❤️";
+            answerResult.textContent =
+                "¡Uy! Esa no es la respuesta correcta. ¡Inténtalo otra vez! ❤️";
 
             answerInput.value = "";
             answerInput.focus();
