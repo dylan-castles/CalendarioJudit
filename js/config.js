@@ -8,7 +8,7 @@ const APP_CONFIG = {
     // null = hora real
     TEST_TIME: "23:59:55",
 
-    START_DATE: "01/12/2026",
+    START_DATE: "24/12/2026",
 
     TIMEZONE: "Europe/Madrid"
 };
