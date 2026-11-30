@@ -1,0 +1,99 @@
+
+{
+  "1": {
+    "question": "¿En qué país se originaron los calendarios de Adviento modernos?",
+    "answer": ["alemania"]
+  },
+  "2": {
+    "question": "¿En qué año se imprimió el primer calendario de Adviento atribuido a Gerhard Lang?",
+    "answer": ["1908"]
+  },
+  "3": {
+    "question": "¿Qué planta navideña se utiliza tradicionalmente para darse un beso debajo?",
+    "answer": ["muérdago", "muerdago"]
+  },
+  "4": {
+    "question": "¿Cómo se llama el dulce navideño español elaborado principalmente con almendras y miel?",
+    "answer": ["turrón", "turron"]
+  },
+  "5": {
+    "question": "¿Cuántos renos tiraban del trineo de Papá Noel en el poema original de 1823, sin contar a Rudolph?",
+    "answer": ["8", "ocho"]
+  },
+  "6": {
+    "question": "¿Qué rey mago es tradicionalmente representado con barba blanca?",
+    "answer": ["melchor"]
+  },
+  "7": {
+    "question": "¿En qué país nació la tradición de decorar el árbol de Navidad tal y como se popularizó en Europa?",
+    "answer": ["alemania"]
+  },
+  "8": {
+    "question": "¿Qué nombre recibe el periodo de cuatro semanas previo a Navidad?",
+    "answer": ["adviento"]
+  },
+  "9": {
+    "question": "¿Cómo se llama el reno más famoso por tener la nariz roja?",
+    "answer": ["rudolph", "rodolfo"]
+  },
+  "10": {
+    "question": "¿Qué escritor creó al personaje Ebenezer Scrooge?",
+    "answer": ["dickens", "charles dickens"]
+  },
+  "11": {
+    "question": "¿En qué fecha se celebra la Nochebuena?",
+    "answer": ["24", "24 de diciembre"]
+  },
+  "12": {
+    "question": "¿Qué ciudad finlandesa alberga el famoso pueblo de Papá Noel?",
+    "answer": ["rovaniemi"]
+  },
+  "13": {
+    "question": "¿Qué regalo de los Reyes Magos era una resina aromática?",
+    "answer": ["incienso"]
+  },
+  "14": {
+    "question": "¿Cómo se llama el personaje italiano que reparte regalos en enero?",
+    "answer": ["befana", "la befana"]
+  },
+  "15": {
+    "question": "¿En qué año se publicó por primera vez la novela Cuento de Navidad de Charles Dickens?",
+    "answer": ["1843"]
+  },
+  "16": {
+    "question": "¿Qué dulce típico se come tradicionalmente en España el día de Reyes?",
+    "answer": ["roscón", "roscon"]
+  },
+  "17": {
+    "question": "¿Qué compositor creó el ballet El cascanueces?",
+    "answer": ["chaikovski", "tchaikovsky", "piotr chaikovski"]
+  },
+  "18": {
+    "question": "¿Cuántas campanadas se escuchan tradicionalmente para tomar las uvas en Nochevieja?",
+    "answer": ["12", "doce"]
+  },
+  "19": {
+    "question": "¿Qué flor navideña es originaria de México y Centroamérica?",
+    "answer": ["poinsettia", "flor de pascua"]
+  },
+  "20": {
+    "question": "¿En qué mes se celebra el Sorteo Extraordinario de la Lotería de Navidad?",
+    "answer": ["diciembre"]
+  },
+  "21": {
+    "question": "¿Cómo se llama el reno de Papá Noel cuyo nombre significa relámpago en inglés?",
+    "answer": ["blitzen"]
+  },
+  "22": {
+    "question": "¿En qué mes se celebra el día de los Reyes Magos?",
+    "answer": ["enero"]
+  },
+  "23": {
+    "question": "¿Qué día del mes de diciembre se celebra San Esteban en Cataluña?",
+    "answer": ["26", "26 de diciembre"]
+  },
+  "24": {
+    "question": "¿Qué nombre recibe el tronco de chocolate típico de Navidad en Francia?",
+    "answer": ["bûche", "buche", "bûche de noël", "buche de noel"]
+  }
+}

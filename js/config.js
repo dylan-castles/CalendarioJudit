@@ -2,7 +2,7 @@
 const APP_CONFIG = {
     // FECHA DE PRUEBA (DD/MM/AAAA)
     // null = fecha real
-    TEST_DATE: "1/12/2026",
+    TEST_DATE: "30/11/2026",
 
     // HORA DE PRUEBA (HH:MM:SS)
     // null = hora real
