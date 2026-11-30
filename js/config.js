@@ -1,5 +1,10 @@
 
 const APP_CONFIG = {
+    // MODO BLOQUEADO
+    // true = no permite acceder al calendario
+    // false = funcionamiento normal
+    LOCKED: false,
+
     // FECHA DE PRUEBA (DD/MM/AAAA)
     // null = fecha real
     TEST_DATE: "24/12/2026",

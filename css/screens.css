@@ -848,3 +848,86 @@
     max-width: 450px;
     text-align: center;
 }
+
+
+/* ==================================
+   PANTALLA DE ESPERA
+================================== */
+
+.screen-locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    padding: 24px;
+}
+
+.locked-icon {
+    font-size: 75px;
+}
+
+.screen-locked h1 {
+    font-size: clamp(34px, 9vw, 46px);
+}
+
+.screen-locked p {
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 290px;
+}
+
+/* ==================================
+   AVISO DE ORIENTACIÓN
+================================== */
+
+.orientation-warning {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 30px;
+
+    background: var(--color-background);
+    color: var(--color-primary-dark);
+    text-align: center;
+}
+
+.orientation-warning h2 {
+    font-size: 28px;
+}
+
+.orientation-warning p {
+    max-width: 280px;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+.orientation-icon {
+    font-size: 65px;
+}
+
+.orientation-warning > div:last-child {
+    font-size: 35px;
+    color: var(--color-gold);
+}
+
+/* Mostrar aviso cuando el móvil está horizontal */
+@media screen and (orientation: landscape) and (max-height: 600px) {
+    .orientation-warning {
+        display: flex;
+    }
+}
+
+/* Animación de progreso */
+.progress-fill {
+    transition: width 0.35s ease;
+}

@@ -1,29 +1,49 @@
+
 let selectedDayNumber = null;
 
-function showCorrectScreen() {
-    const beforeStartScreen = document.querySelector(".screen-before-start");
-    const calendarScreen = document.querySelector(".screen-calendar");
 
-    if (!beforeStartScreen || !calendarScreen) {
-        console.error("No se han encontrado las dos pantallas.");
-        return;
+// ==================================
+// ACTUALIZAR PROGRESO
+// ==================================
+
+function updateProgress() {
+    const estado = getEstadoDia();
+
+    let completed = 0;
+
+    if (estado !== "0") {
+        const dayNumber = parseInt(estado, 10);
+        const status = estado.slice(-1);
+
+        completed = status === "C"
+            ? dayNumber
+            : dayNumber - 1;
     }
 
-    const calendarAvailable = isCalendarAvailable();
+    completed = Math.max(0, Math.min(24, completed));
 
-    beforeStartScreen.hidden = calendarAvailable;
-    calendarScreen.hidden = !calendarAvailable;
+    const countElement = document.querySelector(".progress-count");
+    const fillElement = document.querySelector(".progress-fill");
 
-    if (calendarAvailable) {
-        markCurrentCalendarDay();
+    if (countElement) {
+        countElement.textContent = `${completed} / 24 ❤️`;
+    }
+
+    if (fillElement) {
+        fillElement.style.width = `${(completed / 24) * 100}%`;
     }
 }
+
+
+// ==================================
+// CUENTA ATRÁS
+// ==================================
 
 function updateCountdown() {
     const countdown = getCountdownTime();
 
     if (countdown <= 0) {
-        showCorrectScreen();
+        updateApp();
         return;
     }
 
@@ -46,6 +66,10 @@ function updateCountdown() {
 }
 
 
+// ==================================
+// ACTUALIZAR CALENDARIO
+// ==================================
+
 function markCurrentCalendarDay() {
     const calendarDays = document.querySelectorAll(".calendar-day");
     const today = getCurrentCalendarDay() || 0;
@@ -65,40 +89,53 @@ function markCurrentCalendarDay() {
             dayElement.classList.add("is-today");
         }
 
-        // Día 25: regalo especial, disponible tras completar el 24.
+        // Día 25
         if (dayNumber === 25) {
             if (getEstadoDia() === "24C" && today >= 25) {
                 dayElement.classList.add("is-available");
             } else {
                 dayElement.classList.add("is-locked");
             }
+
             return;
         }
 
+        // Día completado
         if (isDiaCompletado(dayNumber)) {
             dayElement.classList.add("is-completed");
-        } else if (isDiaEscaneado(dayNumber)) {
-            dayElement.classList.add("is-scanned");
-        } else if (canOpenDay(dayNumber) && today >= dayNumber) {
+        }
+
+        // Día escaneado pero pendiente de respuesta.
+        // Sigue teniendo el aspecto rosa de disponible.
+        else if (isDiaEscaneado(dayNumber)) {
             dayElement.classList.add("is-available");
-        } else {
+        }
+
+        // Día disponible
+        else if (canOpenDay(dayNumber) && today >= dayNumber) {
+            dayElement.classList.add("is-available");
+        }
+
+        // Día bloqueado
+        else {
             dayElement.classList.add("is-locked");
         }
     });
+
+    updateProgress();
 }
 
 
-
+// ==================================
+// ABRIR UN DÍA
+// ==================================
 
 function openDay(dayNumber) {
     const calendarScreen = document.querySelector(".screen-calendar");
     const dayScreen = document.querySelector(".screen-day");
     const dayNumberElement = document.getElementById("selected-day-number");
 
-    if (!calendarScreen || !dayScreen || !dayNumberElement) {
-        console.error("No se ha encontrado la pantalla del día.");
-        return;
-    }
+    if (!calendarScreen || !dayScreen || !dayNumberElement) return;
 
     if (!canOpenDay(dayNumber)) return;
 
@@ -110,7 +147,6 @@ function openDay(dayNumber) {
 
     dayNumberElement.textContent = dayNumber;
 
-    // Cargar la imagen correspondiente a cada día
     const clueImage = document.getElementById("clue-image");
 
     if (dayNumber >= 1 && dayNumber <= 24) {
@@ -123,7 +159,6 @@ function openDay(dayNumber) {
     calendarScreen.hidden = true;
     dayScreen.hidden = false;
 
-    // Ocultar el resultado de un escaneo anterior
     const qrResult = document.getElementById("qr-result");
 
     if (qrResult) {
@@ -135,41 +170,42 @@ function openDay(dayNumber) {
 }
 
 
+// ==================================
+// VOLVER AL CALENDARIO
+// ==================================
 
 function returnToCalendar() {
-    const calendarScreen = document.querySelector(".screen-calendar");
-    const dayScreen = document.querySelector(".screen-day");
-
-    dayScreen.hidden = true;
-    calendarScreen.hidden = false;
+    document.querySelector(".screen-day").hidden = true;
+    document.querySelector(".screen-calendar").hidden = false;
 
     markCurrentCalendarDay();
 }
 
 
+// ==================================
+// NAVEGACIÓN
+// ==================================
+
 function initializeDayNavigation() {
-    // Seleccionamos todas las casillas del calendario.
     const calendarDays = document.querySelectorAll(".calendar-day");
 
     calendarDays.forEach(day => {
         day.addEventListener("click", () => {
             const dayNumber = Number(day.dataset.day);
 
-            if (!dayNumber) return;
-
-            openDay(dayNumber);
+            if (dayNumber) {
+                openDay(dayNumber);
+            }
         });
     });
 
-    // Conectamos el botón de volver.
     const backButton = document.getElementById("back-to-calendar");
+    const scanButton = document.getElementById("scan-button");
+    const closeScannerButton = document.getElementById("close-scanner");
 
     if (backButton) {
         backButton.addEventListener("click", returnToCalendar);
     }
-
-    const scanButton = document.getElementById("scan-button");
-    const closeScannerButton = document.getElementById("close-scanner");
 
     if (scanButton) {
         scanButton.addEventListener("click", openScanner);
@@ -181,50 +217,76 @@ function initializeDayNavigation() {
 }
 
 
+// ==================================
+// CONTROL GENERAL DE LA APLICACIÓN
+// ==================================
 
 function updateApp() {
     const beforeStartScreen = document.querySelector(".screen-before-start");
     const calendarScreen = document.querySelector(".screen-calendar");
     const dayScreen = document.querySelector(".screen-day");
+    const scannerScreen = document.querySelector(".screen-scanner");
+    const lockedScreen = document.querySelector(".screen-locked");
 
-    if (!isCalendarAvailable()) {
-        // Antes del 1 de diciembre siempre mostramos la cuenta atrás.
+    const calendarAvailable = isCalendarAvailable();
+
+    // Todavía no ha llegado la fecha de inicio.
+    if (!calendarAvailable) {
         beforeStartScreen.hidden = false;
         calendarScreen.hidden = true;
         dayScreen.hidden = true;
+        scannerScreen.hidden = true;
+
+        if (lockedScreen) lockedScreen.hidden = true;
 
         updateCountdown();
         return;
     }
 
-    // Si acaba de comenzar diciembre, pasamos de la cuenta atrás
-    // al calendario.
-    if (!beforeStartScreen.hidden) {
+    // Modo bloqueado después de la fecha de inicio.
+    if (APP_CONFIG.LOCKED) {
         beforeStartScreen.hidden = true;
-        calendarScreen.hidden = false;
+        calendarScreen.hidden = true;
         dayScreen.hidden = true;
+        scannerScreen.hidden = true;
+
+        if (lockedScreen) lockedScreen.hidden = false;
+
+        return;
     }
 
-    // Si estamos viendo el calendario, actualizamos el día actual.
-    // Si estamos dentro de un día, no cambiamos de pantalla.
-    if (!calendarScreen.hidden && dayScreen.hidden) {
+    // Modo normal.
+    beforeStartScreen.hidden = true;
+
+    if (lockedScreen) {
+        lockedScreen.hidden = true;
+    }
+
+    // Si venimos de una pantalla de espera, mostrar calendario.
+    if (calendarScreen.hidden && dayScreen.hidden && scannerScreen.hidden) {
+        calendarScreen.hidden = false;
+    }
+
+    // Actualizar si estamos viendo el calendario.
+    if (!calendarScreen.hidden && dayScreen.hidden && scannerScreen.hidden) {
         markCurrentCalendarDay();
     }
 }
 
 
+// ==================================
+// INICIALIZACIÓN
+// ==================================
 
 async function initializeApp() {
-
     await loadQuestions();
+
     initializeQuestionForm();
 
     updateApp();
 
-    // Activamos la navegación entre calendario y días.
     initializeDayNavigation();
 
-    // Actualizamos fecha y pantalla cada segundo.
     setInterval(updateApp, 1000);
 
     console.log("Aplicación iniciada.");
@@ -233,16 +295,17 @@ async function initializeApp() {
 
 document.addEventListener("DOMContentLoaded", initializeApp);
 
-// Abrir la pantalla del escáner
+
+// ==================================
+// ESCÁNER QR
+// ==================================
+
 async function openScanner() {
     const dayScreen = document.querySelector(".screen-day");
     const scannerScreen = document.querySelector(".screen-scanner");
     const message = document.getElementById("scanner-message");
 
-    if (!dayScreen || !scannerScreen || !message) {
-        console.error("No se han encontrado los elementos del escáner.");
-        return;
-    }
+    if (!dayScreen || !scannerScreen || !message) return;
 
     dayScreen.hidden = true;
     scannerScreen.hidden = false;
@@ -257,7 +320,9 @@ async function openScanner() {
 }
 
 
-// Cuando se detecta un QR
+// ==================================
+// PROCESAR QR
+// ==================================
 
 function handleQrDetected(qrValue) {
     const scannerScreen = document.querySelector(".screen-scanner");
@@ -271,15 +336,14 @@ function handleQrDetected(qrValue) {
 
     const expectedCode = `codigo_pista_dia_${selectedDayNumber}`;
 
-    // El código no coincide.
     if (qrValue !== expectedCode) {
         result.textContent =
             "Este código QR no corresponde a este día. ¡Inténtalo de nuevo!";
+
         result.hidden = false;
         return;
     }
 
-    // Registrar el escaneo correcto.
     const registered = registrarDiaEscaneado(selectedDayNumber);
 
     if (!registered) {
@@ -288,7 +352,6 @@ function handleQrDetected(qrValue) {
         return;
     }
 
-    // Actualizar la pantalla y el calendario.
     updateDayStatusUI(selectedDayNumber);
     markCurrentCalendarDay();
 
@@ -296,19 +359,21 @@ function handleQrDetected(qrValue) {
 }
 
 
+// ==================================
+// CERRAR ESCÁNER
+// ==================================
 
-// Cerrar el escáner manualmente
 async function closeScanner() {
     await stopQrScanner();
 
-    const scannerScreen = document.querySelector(".screen-scanner");
-    const dayScreen = document.querySelector(".screen-day");
-
-    if (scannerScreen) scannerScreen.hidden = true;
-    if (dayScreen) dayScreen.hidden = false;
+    document.querySelector(".screen-scanner").hidden = true;
+    document.querySelector(".screen-day").hidden = false;
 }
 
 
+// ==================================
+// ESTADO VISUAL DEL DÍA
+// ==================================
 
 function updateDayStatusUI(dayNumber) {
     const scanButton = document.getElementById("scan-button");
@@ -319,11 +384,13 @@ function updateDayStatusUI(dayNumber) {
 
     if (!scanButton || !qrResult) return;
 
-    // Día especial 25
+    // Día 25: regalo final sin QR.
     if (dayNumber === 25) {
         scanButton.hidden = true;
         qrResult.hidden = false;
-        qrResult.textContent = "Para conseguir tu regalo, me tienes que ver ❤️";
+
+        qrResult.textContent =
+            "Ve a ver a Dylan para que te dé tu regalo final ❤️";
 
         if (clueContainer) clueContainer.hidden = true;
         if (clueTitle) clueTitle.hidden = true;
@@ -332,11 +399,12 @@ function updateDayStatusUI(dayNumber) {
         return;
     }
 
-    // Día completado
+    // Día completado.
     if (isDiaCompletado(dayNumber)) {
         scanButton.hidden = true;
         qrResult.hidden = false;
-        qrResult.textContent = "¡Este día ya está completado! ❤️";
+
+        qrResult.textContent = "¡Este regalo ya está desbloqueado! ❤️";
 
         if (clueContainer) clueContainer.hidden = true;
         if (clueTitle) clueTitle.hidden = true;
@@ -345,7 +413,7 @@ function updateDayStatusUI(dayNumber) {
         return;
     }
 
-    // QR escaneado: mostrar pregunta
+    // QR escaneado: mostrar pregunta.
     if (isDiaEscaneado(dayNumber)) {
         scanButton.hidden = true;
         qrResult.hidden = true;
@@ -357,7 +425,7 @@ function updateDayStatusUI(dayNumber) {
         return;
     }
 
-    // Día todavía sin escanear: mostrar pista
+    // Todavía no se ha escaneado.
     scanButton.hidden = false;
     qrResult.hidden = true;
 
@@ -365,4 +433,3 @@ function updateDayStatusUI(dayNumber) {
     if (clueTitle) clueTitle.hidden = false;
     if (questionContainer) questionContainer.hidden = true;
 }
-

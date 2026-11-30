@@ -283,13 +283,6 @@
     overflow-wrap: anywhere;
 }
 
-/* DÍA ESCANEADO */
-.calendar-day.is-scanned {
-    background-color: var(--color-gold);
-    color: white;
-    border-color: var(--color-gold);
-}
-
 /* DÍA COMPLETADO */
 .calendar-day.is-completed {
     background-color: var(--color-primary);
@@ -306,3 +299,4 @@
     white-space: pre-line;
     margin-top: 20px;
 }
+
