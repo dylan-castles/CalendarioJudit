@@ -42,11 +42,6 @@ function updateProgress() {
 function updateCountdown() {
     const countdown = getCountdownTime();
 
-    if (countdown <= 0) {
-        updateApp();
-        return;
-    }
-
     const days = Math.floor(countdown / 86400000);
     const hours = Math.floor((countdown % 86400000) / 3600000);
     const minutes = Math.floor((countdown % 3600000) / 60000);
@@ -230,44 +225,38 @@ function updateApp() {
 
     const calendarAvailable = isCalendarAvailable();
 
-    // Todavía no ha llegado la fecha de inicio.
+    // BLOQUEO ACTIVADO
+    if (APP_CONFIG.LOCKED === true) {
+        beforeStartScreen.hidden = calendarAvailable;
+        lockedScreen.hidden = !calendarAvailable;
+
+        calendarScreen.hidden = true;
+        dayScreen.hidden = true;
+        scannerScreen.hidden = true;
+
+        if (!calendarAvailable) {
+            updateCountdown();
+        }
+
+        return;
+    }
+
+    // FUNCIONAMIENTO NORMAL
+    lockedScreen.hidden = true;
+
     if (!calendarAvailable) {
         beforeStartScreen.hidden = false;
         calendarScreen.hidden = true;
         dayScreen.hidden = true;
         scannerScreen.hidden = true;
 
-        if (lockedScreen) lockedScreen.hidden = true;
-
         updateCountdown();
         return;
     }
 
-    // Modo bloqueado después de la fecha de inicio.
-    if (APP_CONFIG.LOCKED) {
-        beforeStartScreen.hidden = true;
-        calendarScreen.hidden = true;
-        dayScreen.hidden = true;
-        scannerScreen.hidden = true;
-
-        if (lockedScreen) lockedScreen.hidden = false;
-
-        return;
-    }
-
-    // Modo normal.
     beforeStartScreen.hidden = true;
 
-    if (lockedScreen) {
-        lockedScreen.hidden = true;
-    }
-
-    // Si venimos de una pantalla de espera, mostrar calendario.
-    if (calendarScreen.hidden && dayScreen.hidden && scannerScreen.hidden) {
-        calendarScreen.hidden = false;
-    }
-
-    // Actualizar si estamos viendo el calendario.
+    // Si estamos viendo el calendario, actualizamos los días.
     if (!calendarScreen.hidden && dayScreen.hidden && scannerScreen.hidden) {
         markCurrentCalendarDay();
     }

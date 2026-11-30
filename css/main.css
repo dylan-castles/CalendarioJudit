@@ -111,3 +111,7 @@ h2 {
 [hidden] {
     display: none !important;
 }
+
+.screen-locked:not([hidden]) {
+    display: flex;
+}

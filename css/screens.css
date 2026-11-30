@@ -931,3 +931,42 @@
 .progress-fill {
     transition: width 0.35s ease;
 }
+
+/* ==================================
+   PANTALLA DE ESPERA POR BLOQUEO
+================================== */
+
+.screen-locked {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.locked-content {
+    width: 100%;
+    max-width: 400px;
+}
+
+.locked-decoration {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.locked-content h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.2;
+    color: var(--color-primary-dark);
+}
+
+.locked-content p {
+    margin-top: 18px;
+    color: var(--color-muted);
+    font-size: 15px;
+}
+
+.locked-gift {
+    margin-top: 35px;
+    font-size: 75px;
+}
