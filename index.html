@@ -20,9 +20,9 @@
 
     <script src="js/config.js"></script>
     <script src="js/date-manager.js"></script>
-    <script src="js/calendar-manager.js"></script>
-    <script src="js/qr-scanner.js"></script>
     <script src="js/storage-manager.js"></script>
+    <script src="js/question-manager.js"></script>
+    <script src="js/qr-scanner.js"></script>
     <script src="js/app.js"></script>
 </head>
 
@@ -407,6 +407,30 @@
 
                 <p id="qr-result" class="qr-result" hidden></p>
             </div>
+
+
+            <div id="question-container" class="question-container" hidden>
+                <p class="question-title">Una pregunta para ti ❤️</p>
+
+                <p id="question-text" class="question-text"></p>
+
+                <form id="answer-form">
+                    <input
+                        type="text"
+                        id="answer-input"
+                        placeholder="Escribe tu respuesta..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="answer-button">
+                        Responder ❤️
+                    </button>
+                </form>
+
+                <p id="answer-result" class="answer-result" hidden></p>
+            </div>
+
 
             <!-- Botón para volver -->
             <button class="back-button" id="back-to-calendar"

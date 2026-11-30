@@ -214,7 +214,11 @@ function updateApp() {
 
 
 
-function initializeApp() {
+async function initializeApp() {
+
+    await loadQuestions();
+    initializeQuestionForm();
+
     updateApp();
 
     // Activamos la navegación entre calendario y días.
@@ -305,46 +309,60 @@ async function closeScanner() {
 }
 
 
+
 function updateDayStatusUI(dayNumber) {
     const scanButton = document.getElementById("scan-button");
     const qrResult = document.getElementById("qr-result");
     const clueContainer = document.querySelector(".clue-image");
     const clueTitle = document.querySelector(".clue-title");
+    const questionContainer = document.getElementById("question-container");
 
     if (!scanButton || !qrResult) return;
 
-    qrResult.hidden = false;
-
-    // Día 25: regalo especial.
+    // Día especial 25
     if (dayNumber === 25) {
         scanButton.hidden = true;
+        qrResult.hidden = false;
+        qrResult.textContent = "Para conseguir tu regalo, me tienes que ver ❤️";
+
+        if (clueContainer) clueContainer.hidden = true;
+        if (clueTitle) clueTitle.hidden = true;
+        if (questionContainer) questionContainer.hidden = true;
+
+        return;
+    }
+
+    // Día completado
+    if (isDiaCompletado(dayNumber)) {
+        scanButton.hidden = true;
+        qrResult.hidden = false;
+        qrResult.textContent = "¡Este día ya está completado! ❤️";
+
+        if (clueContainer) clueContainer.hidden = true;
+        if (clueTitle) clueTitle.hidden = true;
+        if (questionContainer) questionContainer.hidden = true;
+
+        return;
+    }
+
+    // QR escaneado: mostrar pregunta
+    if (isDiaEscaneado(dayNumber)) {
+        scanButton.hidden = true;
+        qrResult.hidden = true;
+
         if (clueContainer) clueContainer.hidden = true;
         if (clueTitle) clueTitle.hidden = true;
 
-        qrResult.textContent =
-            "Para conseguir tu regalo, me tienes que ver ❤️";
+        showQuestion(dayNumber);
         return;
     }
+
+    // Día todavía sin escanear: mostrar pista
+    scanButton.hidden = false;
+    qrResult.hidden = true;
 
     if (clueContainer) clueContainer.hidden = false;
     if (clueTitle) clueTitle.hidden = false;
-
-    // Día completado.
-    if (isDiaCompletado(dayNumber)) {
-        scanButton.hidden = true;
-        qrResult.textContent = "¡Este día ya está completado! ❤️";
-        return;
-    }
-
-    // QR escaneado, pendiente de la pregunta.
-    if (isDiaEscaneado(dayNumber)) {
-        scanButton.hidden = true;
-        qrResult.textContent = "¡Ya has escaneado tu caja! ✓";
-        return;
-    }
-
-    // Todavía no ha escaneado.
-    scanButton.hidden = false;
-    qrResult.hidden = true;
-    qrResult.textContent = "";
+    if (questionContainer) questionContainer.hidden = true;
 }
+
